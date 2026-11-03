@@ -11,4 +11,13 @@ public class MobilityService {
         station.removeBike(bike);
         return new Rental(user,bike,starttime);
     }
+
+    public void returnBike(Rental rental, Station station, LocalDateTime returntime) {
+        if (!rental.isActive()) {
+            throw new IllegalStateException("Rental is not active");
+        }
+        if (station.isFull()){throw new IllegalStateException("Station is full");}
+        rental.finish(returntime);
+        station.addBike(rental.getBike());
+    }
 }
