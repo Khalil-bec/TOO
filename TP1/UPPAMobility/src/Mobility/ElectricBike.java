@@ -8,5 +8,8 @@ public class ElectricBike extends Bike {
         if (batteryLevel<0 || batteryLevel>00){ throw new IllegalArgumentException("Invalid batter level");}
         else {this.batteryLevel=batteryLevel;}
     }
+    public int getBatteryLevel (){
+        return this.batteryLevel;
+    }
     
 }
