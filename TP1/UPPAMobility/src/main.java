@@ -6,9 +6,9 @@ public class main {
         Bike bike1 = new Bike("Bike 1");
         station1.addBike(bike1);
         User khalil1 = new User("K1", "Khalil");  
-        User khalil2 = new User("K2", "Khalil");
         MobilityService mobilityService = new MobilityService();
-        Rental rental1 = mobilityService.rentbike(khalil1, bike1, station1, LocalDateTime.now());
-        Rental rental2 = mobilityService.rentbike(khalil2, bike1, station1, LocalDateTime.now());      
+        Rental rental1 = mobilityService.rentbike(khalil1, bike1, station1, LocalDateTime.of(2026,11,13,10,0));
+        mobilityService.returnBike(rental1, station1, LocalDateTime.of(2026,11,13,9,0));
+             
     }
 }
