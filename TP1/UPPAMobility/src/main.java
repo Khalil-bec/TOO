@@ -5,8 +5,10 @@ public class main {
         Station station1 = new Station("Station 1", 1);
         Bike bike1 = new Bike("Bike 1");
         station1.addBike(bike1);
-        Bike bike2 = new Bike("Bike 2");
-        station1.addBike(bike2); // 
-        
+        User khalil1 = new User("K1", "Khalil");  
+        User khalil2 = new User("K2", "Khalil");
+        MobilityService mobilityService = new MobilityService();
+        Rental rental1 = mobilityService.rentbike(khalil1, bike1, station1, LocalDateTime.now());
+        System.out.println("bike is available: " + bike1.isAvailable());
     }
 }
