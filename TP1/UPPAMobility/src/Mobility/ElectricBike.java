@@ -11,5 +11,9 @@ public class ElectricBike extends Bike {
     public int getBatteryLevel (){
         return this.batteryLevel;
     }
-    
+    @Override 
+    public boolean canBeRented(){
+        if (this.isAvailable() && this.batteryLevel>5){return true;}
+        else {return false;}
+    }
 }
