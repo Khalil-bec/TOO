@@ -9,6 +9,6 @@ public class main {
         User khalil2 = new User("K2", "Khalil");
         MobilityService mobilityService = new MobilityService();
         Rental rental1 = mobilityService.rentbike(khalil1, bike1, station1, LocalDateTime.now());
-        System.out.println("bike is available: " + bike1.isAvailable());
+        Rental rental2 = mobilityService.rentbike(khalil2, bike1, station1, LocalDateTime.now());      
     }
 }
