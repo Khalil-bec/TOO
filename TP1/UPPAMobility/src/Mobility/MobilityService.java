@@ -6,7 +6,7 @@ public class MobilityService {
 
 
     public Rental rentbike(User user , Bike bike,Station station , LocalDateTime starttime){
-        if ( !bike.isAvailable()){throw new IllegalStateException ( " Bike is not available " ) ;}
+        if ( !bike.canBeRented()){throw new IllegalStateException ( " Bike cannot be rented " ) ;}
         if ( !station.containsBike(bike)){throw new IllegalArgumentException ("Bike does not belong to this statio");}
         station.removeBike(bike);
         bike.setAvailable(false);
