@@ -51,4 +51,8 @@ public class Station {
     public boolean containsBike(Bike bike) {
         return bikes.contains(bike);
     }
+
+    public int getBikeCount() {
+        return bikes.size();
+    }
 }
