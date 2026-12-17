@@ -3,7 +3,7 @@ package Mobility;
 
 import java.time.LocalDateTime;
 
-
+import Mobility.errors.*;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -80,7 +80,7 @@ public class MobilityServiceTest {
         boolean availableBefore = ebike.isAvailable();
         int activeBefore = service.getActiveRentalCount();
 
-        assertThrows(IllegalStateException.class,
+        assertThrows(RentalRejectedException.class,
             () -> service.rentbike(alice, ebike, campusNord, start));
 
         assertTrue(campusNord.containsBike(ebike));
@@ -101,7 +101,7 @@ public class MobilityServiceTest {
 
         Rental first = service.rentbike(alice, ebike, campusNord, start);
 
-        assertThrows(IllegalStateException.class,
+        assertThrows(RentalRejectedException.class,
             () -> service.rentbike(bob, ebike, campusNord, start.plusMinutes(5)));
 
         assertTrue(first.isActive());
@@ -125,7 +125,7 @@ public class MobilityServiceTest {
 
         int bikesBefore = full.getBikeCount();
 
-        assertThrows(IllegalStateException.class,
+        assertThrows(StationFullException.class,
             () -> service.returnBike(rental, full, start.plusMinutes(30)));
 
         assertEquals(bikesBefore, full.getBikeCount());
