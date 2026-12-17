@@ -1,8 +1,8 @@
 package Mobility.errors;
 
 public class RentalRejectedException extends IllegalStateException {
-    public RentalRejectedException(String message , Throwable cause) {
-        super(message, cause);
+    public RentalRejectedException(String message ) {
+        super(message);
     }
 
 }
