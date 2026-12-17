@@ -2,12 +2,18 @@ package Mobility;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-
-
+import Mobility.logging.EventLogger;
+import java.io.IOException;
 import Mobility.errors.*;
 
 public class MobilityService {
-        private  List<Rental> rentals = new ArrayList<>();
+    private  List<Rental> rentals = new ArrayList<>();
+    private EventLogger logger;
+
+    public MobilityService() {};
+    public MobilityService(EventLogger logger) {
+        this.logger = logger;
+    }
 
     private boolean isBikeInUse(Bike bike) {
         for (Rental rental : rentals) {
@@ -20,14 +26,20 @@ public class MobilityService {
 
     private void validateREntal(User user, Bike bike, Station station, LocalDateTime starttime) {
        if (starttime == null || user == null || bike == null || station == null) {
+            errLog("Operation failed: Invalid parameters");
             throw new IllegalArgumentException("Start time, user, bike, and station must not be null");
         }
         if (isBikeInUse(bike)) {
+            errLog("Operation failed: Invalid parameters");
             throw new RentalRejectedException("Bike is already rented");
         }
-        if ( !bike.canBeRented()){throw new RentalRejectedException ( " Bike cannot be rented " ) ;}
+        if ( !bike.canBeRented()){
+            errLog("Operation failed: Invalid parameters");
+            throw new RentalRejectedException ( " Bike cannot be rented " ) ;}
 
-        if ( !station.containsBike(bike)){throw new IllegalArgumentException ("Bike does not belong to this statio");}
+        if ( !station.containsBike(bike)){
+            errLog("Operation failed: Invalid parameters");
+            throw new IllegalArgumentException ("Bike does not belong to this station");}
 
     }
 
@@ -38,8 +50,10 @@ public class MobilityService {
             bike.setAvailable(false);
             Rental rental = new Rental(user,bike,starttime);
             rentals.add(rental);
+            infoLog("Rental accepted :" + bike.getId());
             return rental;
         }catch (Exception e){
+            errLog("Rental refused");
             throw new RentalProcessingException("Error processing rental", e);
         }
         
@@ -47,15 +61,19 @@ public class MobilityService {
     }
     private void validateReturn(Rental rental, Station station, LocalDateTime returntime) {
         if (rental == null || station == null || returntime == null) {
+            errLog("Operation failed: Invalid parameters");
             throw new IllegalArgumentException("Rental, station, and return time must not be null");
         }
         if (!rental.isActive() || !rentals.contains(rental)) {
+            errLog("Operation failed: Invalid parameters");
             throw new RentalRejectedException("Rental is not active");
         }
         if (station.isFull()) {
+            errLog("Operation failed: Invalid parameters");
             throw new StationFullException("Station is full");
         }
         if (returntime.isBefore(rental.getStartTime())) {
+            errLog("Operation failed: Invalid parameters");
             throw new IllegalArgumentException("Return time cannot be before rental start time");
         }
     }
@@ -66,7 +84,9 @@ public class MobilityService {
             station.addBike(rental.getBike());
             rental.finish(returntime);
             rental.getBike().setAvailable(true);
+            infoLog("Rental finished :" + rental.getBike().getId());
         }catch (Exception e){
+            errLog("Return Failed");
             throw new RentalProcessingException("Error processing return", e);
         }
         
@@ -81,5 +101,20 @@ public class MobilityService {
         return count;
     }
 
-
+    private void infoLog(String message) {
+        if (logger == null) return ;
+        try {
+            logger.logInfo(message);
+        } catch (IOException e) {
+            System.err.println("Failed to log info: " + e.getMessage());
+        }
+    }
+    private void errLog(String message) {
+        if (logger == null) return ;
+        try {
+            logger.logError(message);
+        } catch (IOException e) {
+            System.err.println("Failed to log error: " + e.getMessage());
+        }
+    }
 }
