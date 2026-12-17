@@ -1,14 +1,17 @@
 import Mobility.*;
+
+import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.ArrayList;
-
+import Mobility.logging.FileEventLogger;
 
 public class main {
     public static void main (String[] args) {
         Station station1 = new Station("Station 1", 10);
         User u1 = new User("k1", "khalil");
-        MobilityService test = new MobilityService();
+        Path logPath = Path.of("TP1/UPPAMobility/mobility.log");
+        MobilityService test = new MobilityService(new FileEventLogger(logPath));
 
 
         //test sur velo classique 
