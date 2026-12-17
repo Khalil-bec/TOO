@@ -3,7 +3,6 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.hamcrest.core.Is;
 
 import Mobility.errors.*;
 
@@ -46,15 +45,31 @@ public class MobilityService {
         
     
     }
-
-    public void returnBike(Rental rental, Station station, LocalDateTime returntime) {
-        if (!rental.isActive()) {
-            throw new IllegalStateException("Rental is not active");
+    private void validateReturn(Rental rental, Station station, LocalDateTime returntime) {
+        if (rental == null || station == null || returntime == null) {
+            throw new IllegalArgumentException("Rental, station, and return time must not be null");
         }
-        if (station.isFull()){throw new StationFullException("station is full");}
-        rental.finish(returntime);
-        rental.getBike().setAvailable(true);
-        station.addBike(rental.getBike());
+        if (!rental.isActive() || !rentals.contains(rental)) {
+            throw new RentalRejectedException("Rental is not active");
+        }
+        if (station.isFull()) {
+            throw new StationFullException("Station is full");
+        }
+        if (returntime.isBefore(rental.getStartTime())) {
+            throw new IllegalArgumentException("Return time cannot be before rental start time");
+        }
+    }
+    
+    public void returnBike(Rental rental, Station station, LocalDateTime returntime) {
+        validateReturn(rental, station, returntime);
+        try{
+            station.addBike(rental.getBike());
+            rental.finish(returntime);
+            rental.getBike().setAvailable(true);
+        }catch (Exception e){
+            throw new RentalProcessingException("Error processing return", e);
+        }
+        
     }
     public int getActiveRentalCount() {
         int count = 0;
