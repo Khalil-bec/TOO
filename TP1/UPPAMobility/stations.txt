@@ -1,0 +1,5 @@
+STATION,Campus Nord,5
+BIKE,B-104
+EBIKE,EB-201,80
+STATION,Bibliotheque,3
+BIKE,B-105
