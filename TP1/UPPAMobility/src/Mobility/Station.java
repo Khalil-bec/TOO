@@ -17,7 +17,9 @@ public class Station {
         this.capacity = capacity;
         this.bikes = new ArrayList<>();
     }
-
+    public List<Bike> getBikes() {
+        return List.copyOf(bikes);
+    }
     public String getName() {
         return name;
     }
