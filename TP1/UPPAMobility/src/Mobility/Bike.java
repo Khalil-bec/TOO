@@ -20,8 +20,9 @@ public class Bike {
     public void setAvailable(boolean available) {
         this.available = available;
     }
-    public boolean canBeRented(){
-        if (this.isAvailable()){return true;}
-        else {return false;}
+    protected boolean SpecificConditions(){return true;}
+    
+    public final boolean canBeRented(){
+       return isAvailable() && SpecificConditions();
     }
 }

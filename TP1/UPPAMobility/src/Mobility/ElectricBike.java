@@ -12,8 +12,7 @@ public class ElectricBike extends Bike {
         return this.batteryLevel;
     }
     @Override 
-    public boolean canBeRented(){
-        if (super.canBeRented() && this.batteryLevel>=10){return true;}
-        else {return false;}
+    public boolean SpecificConditions(){
+        return this.batteryLevel>=10;
     }
 }
