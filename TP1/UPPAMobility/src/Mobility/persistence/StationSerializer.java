@@ -25,6 +25,8 @@ public class StationSerializer {
         Station currentStation = null;
         for (String line : lines) {
             String[] parts = line.split(",");
+            
+            try{
             switch (parts[0]) {
                 case "STATION" -> {
                     if (parts.length != 3) {
@@ -70,6 +72,9 @@ public class StationSerializer {
                 }
                 default -> throw new PersistenceException("Unknown line type: " + line);
             }
+        }catch (IllegalArgumentException | IllegalStateException e) {
+            throw new PersistenceException("Error while deserializing: " + e.getMessage());
+        }
         }
         return stations;
     }
