@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.ArrayList;
 import Mobility.logging.FileEventLogger;
 
+
 public class main {
     public static void main (String[] args) {
         Station station1 = new Station("Station 1", 10);
@@ -40,6 +41,13 @@ public class main {
         station1.addBike(bike4);
         //Rental failedTest = test.rentbike(u1, bike4, station1, LocalDateTime.of(2026,11,13,9,30) );
 
+        Pricing fixed = new fixedPrice();
+        Pricing perMinute = new PerMinutePrice();
+
+        System.out.println("bike 1, fixed      : " + fixed.Price(testRental.getDuration()));
+        System.out.println("bike 1, per minute : " + perMinute.Price(testRental.getDuration()));
+        System.out.println("bike 2, fixed      : " + fixed.Price(testRental2.getDuration()));
+        System.out.println("bike 2, per minute : " + perMinute.Price(testRental2.getDuration()));
     
     }
 }
