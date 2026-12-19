@@ -2,8 +2,7 @@ package Mobility.domain;
 
 import org.junit.jupiter.api.Test;
 
-import Mobility.domain.Bike;
-import Mobility.domain.ElectricBike;
+
 
 import static org.junit.jupiter.api.Assertions.*;
 
