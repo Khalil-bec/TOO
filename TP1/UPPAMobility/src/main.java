@@ -1,12 +1,13 @@
-import Mobility.*;
+import Mobility.application.PersistenceException;
+import Mobility.application.StationRepository;
+import Mobility.domain.Bike;
+import Mobility.domain.ElectricBike;
+import Mobility.domain.Station;
+import Mobility.infrastructure.FileStationRepository;
 
 import java.nio.file.Path;
 //import java.time.LocalDateTime;
 import java.util.List;
-//import Mobility.logging.FileEventLogger;
-import Mobility.persistence.FileStationRepository;
-import Mobility.persistence.PersistenceException;
-import Mobility.persistence.StationRepository;
 
 
 public class main {
