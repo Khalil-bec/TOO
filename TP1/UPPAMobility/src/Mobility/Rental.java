@@ -1,6 +1,6 @@
 package Mobility;
 import java.time.LocalDateTime;
-
+import java.time.Duration;
 public class Rental {
     private User user;
     private Bike bike;
@@ -35,5 +35,11 @@ public class Rental {
             throw new IllegalStateException("l'heure de retour ne peut etre avant celle de depart");
         }
         this.returnTime= returnTime;
+    }
+    public Duration getDuration(){
+        if (this.returnTime == null){
+            throw new IllegalStateException("la location n'est pas encore terminee");
+        }
+        return Duration.between(this.startTime, this.returnTime);
     }
 }
