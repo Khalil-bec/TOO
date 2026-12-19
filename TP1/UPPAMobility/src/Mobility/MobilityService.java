@@ -9,10 +9,35 @@ import Mobility.errors.*;
 public class MobilityService {
     private  List<Rental> rentals = new ArrayList<>();
     private EventLogger logger;
+    private List<RentalObserver> observers = new ArrayList<>();
 
     public MobilityService() {};
     public MobilityService(EventLogger logger) {
         this.logger = logger;
+    }
+
+    public void addObserver(RentalObserver observer) {
+        observers.add(observer);
+    }
+
+    private void notifyObserversOnRentalStart(Rental rental) {
+        for (RentalObserver observer : observers) {
+            try {
+                observer.onstart(rental);
+            } catch (Exception e) {
+                System.err.println("Error notifying observer: " + e.getMessage());
+            }
+        }
+    }
+
+    private void notifyObserversOnRentalEnd(Rental rental) {
+        for (RentalObserver observer : observers) {
+            try {
+                observer.onEnd(rental);
+            } catch (Exception e) {
+                System.err.println("Error notifying observer: " + e.getMessage());
+            }
+        }
     }
 
     private boolean isBikeInUse(Bike bike) {
@@ -51,6 +76,7 @@ public class MobilityService {
             Rental rental = new Rental(user,bike,starttime);
             rentals.add(rental);
             infoLog("Rental accepted :" + bike.getId());
+            notifyObserversOnRentalStart(rental);
             return rental;
         }catch (Exception e){
             errLog("Rental refused");
@@ -84,6 +110,7 @@ public class MobilityService {
             station.addBike(rental.getBike());
             rental.finish(returntime);
             rental.getBike().setAvailable(true);
+            notifyObserversOnRentalEnd(rental);
             infoLog("Rental finished :" + rental.getBike().getId());
         }catch (Exception e){
             errLog("Return Failed");

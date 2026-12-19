@@ -11,9 +11,10 @@ public class main {
     public static void main (String[] args) {
         Station station1 = new Station("Station 1", 10);
         User u1 = new User("k1", "khalil");
-        Path logPath = Path.of("TP1/UPPAMobility/mobility.log");
-        MobilityService test = new MobilityService(new FileEventLogger(logPath));
+        //Path logPath = Path.of("TP1/UPPAMobility/mobility.log");
+        MobilityService test = new MobilityService();
 
+        test.addObserver(new ConsoleObserevr());
 
         //test sur velo classique 
         Bike bike1 = new Bike("Bike 1");
