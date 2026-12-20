@@ -4,6 +4,6 @@
         "TP1/UPPAMobility/test"
     ],
     "java.project.referencedLibraries": [
-        "TP1/UPPAMobility/lib/**/*.jar"
+        "lib/**/*.jar"
     ]
 }
