@@ -1,0 +1,11 @@
+services:
+  db:
+    image: postgres:latest
+    environment:
+      POSTGRES_DB: mobility
+      POSTGRES_USER: mobility
+      POSTGRES_PASSWORD: mobility
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./TP1/UPPAMobility/schema.sql:/docker-entrypoint-initdb.d/schema.sql
