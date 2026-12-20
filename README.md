@@ -47,10 +47,10 @@ Fixed price      : 2.0 EUR
 Per-minute price : 0.50 EUR
 
 Active rentals   : 0
-Bibliotheque (capacity 3)
-  B-104
 Campus Nord (capacity 5)
   EB-201 electric, battery 80%
+Bibliotheque (capacity 3)
+  B-104
 ```
 
 Les événements sont écrits dans `TP1/UPPAMobility/mobility.log`.
