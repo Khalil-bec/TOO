@@ -11,7 +11,7 @@ import Mobility.domain.Pricing.PricingContext;
 import Mobility.domain.Pricing.fixedPrice;
 import Mobility.infrastructure.ConsoleObserevr;
 import Mobility.infrastructure.FileEventLogger;
-import Mobility.infrastructure.DBStationRepository;
+import Mobility.infrastructure.FileStationRepository;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
 //import java.time.LocalDateTime;
@@ -47,7 +47,7 @@ public class main {
 
         //   la sauvegarde et la restauration des stations et vélos.
         System.out.println("Active rentals   : " + service.getActiveRentalCount());
-        StationRepository repository = new DBStationRepository();
+        StationRepository repository = new FileStationRepository(Path.of("TP1/UPPAMobility/stations.txt"));   
         try {
             repository.saveStations(List.of(nord, biblio));
             List<Station> loaded = repository.loadStations();
