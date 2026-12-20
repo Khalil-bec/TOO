@@ -17,8 +17,19 @@ public class Bike {
     public boolean isAvailable() {
         return available;
     }
-    public void setAvailable(boolean available) {
-        this.available = available;
+    
+    public void markAsRented() {
+        if (!available) {
+            throw new IllegalStateException("Bike " + id + " is already rented");
+        }
+        available = false;
+    }
+
+    public void markAsAvailable() {
+        if (available) {
+            throw new IllegalStateException("Bike " + id + " is not rented");
+        }
+        available = true;
     }
     protected boolean SpecificConditions(){return true;}
     

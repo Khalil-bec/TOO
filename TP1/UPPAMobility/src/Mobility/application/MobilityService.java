@@ -76,7 +76,7 @@ public class MobilityService {
         validateREntal(user, bike, station, starttime);
         try{
             station.removeBike(bike);
-            bike.setAvailable(false);
+            bike.markAsRented();    
             Rental rental = new Rental(user,bike,starttime);
             rentals.add(rental);
             infoLog("Rental accepted :" + bike.getId());
@@ -113,7 +113,7 @@ public class MobilityService {
         try{
             station.addBike(rental.getBike());
             rental.finish(returntime);
-            rental.getBike().setAvailable(true);
+            rental.getBike().markAsAvailable();
             notifyObserversOnRentalEnd(rental);
             infoLog("Rental finished :" + rental.getBike().getId());
         }catch (Exception e){
