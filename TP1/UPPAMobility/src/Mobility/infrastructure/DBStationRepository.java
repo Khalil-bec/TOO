@@ -11,7 +11,7 @@ import Mobility.domain.Bike;
 import Mobility.domain.ElectricBike;
 import Mobility.domain.Station;
 
-public class DBStationReposutory implements StationRepository {
+public class DBStationRepository implements StationRepository {
     private final String url="jdbc:postgresql://localhost:5432/mobility";
     private final String user="mobility";
     private final String password="mobility";
